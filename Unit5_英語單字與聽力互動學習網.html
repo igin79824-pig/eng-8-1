@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5 英語單字與聽力互動學習網 (P.160-169 完整版)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --secondary: #0f766e;
+    --accent: #f59e0b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: white;
+    padding: 24px 20px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    margin-top: 4px;
+  }
+  .tts-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 8px 12px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+  }
+  .tts-controls label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .tts-controls select, .tts-controls button {
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tts-controls select {
+    background: white;
+    color: var(--text);
+    max-width: 170px;
+  }
+  .btn-stop {
+    background: #ef4444;
+    color: white;
+  }
+  .btn-stop:hover { background: #dc2626; }
+  .progress-bar-wrap {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: #34d399;
+    height: 100%;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .progress-text {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  nav.tabs {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    flex: 1 1 180px;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  }
+  main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Filter & Search */
+  .filter-bar {
+    background: white;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .pill.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .search-input {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    min-width: 220px;
+  }
+
+  /* Vocab Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .vocab-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .vocab-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  }
+  .vocab-card.mastered {
+    border-left: 5px solid var(--success);
+    background: #f0fdf4;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .word-num {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+  }
+  .word-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .phonetic {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  }
+  .pos-meaning {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+  .audio-btn {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+  }
+  .audio-btn:hover { background: #bfdbfe; }
+  .audio-btn.sm { padding: 4px 8px; font-size: 0.8rem; }
+  .grammar-box {
+    margin-top: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    color: #78350f;
+  }
+  .example-box {
+    margin-top: 10px;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+  }
+  .ex-en {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+  }
+  .ex-zh {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin-top: 2px;
+  }
+  .card-footer {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .master-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .master-toggle input { width: 17px; height: 17px; accent-color: var(--success); }
+
+  /* Flashcards */
+  .flashcard-wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .fc-controls-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .flashcard {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    min-height: 320px;
+    padding: 32px 24px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .flashcard:hover { border-color: var(--primary); }
+  .fc-hint {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .fc-word {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .fc-back {
+    display: none;
+    width: 100%;
+    text-align: center;
+  }
+  .flashcard.flipped .fc-front { display: none; }
+  .flashcard.flipped .fc-back { display: block; }
+  .fc-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    background: var(--primary);
+    color: white;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-outline {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-success { background: var(--success); }
+
+  /* Listening Quiz */
+  .quiz-box {
+    max-width: 720px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  }
+  .quiz-modes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .mode-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--secondary);
+    color: white;
+    border-color: var(--secondary);
+  }
+  .quiz-stats {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .big-listen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 18px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.25);
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    padding: 14px 16px;
+    text-align: left;
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+  .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #7f1d1d; }
+  .spell-wrap {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .spell-input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 1.15rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+  }
+  .feedback-msg {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    display: none;
+  }
+
+  /* Workbook Exercises 1-40 */
+  .ex-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ex-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .ex-q-en {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .ex-q-zh {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .ex-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ex-input {
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    min-width: 210px;
+  }
+  .ex-input.ok { border-color: var(--success); background: #f0fdf4; }
+  .ex-input.bad { border-color: var(--danger); background: #fef2f2; }
+  .ex-status {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    z-index: 999;
+    display: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <h1>🎧 Unit 5 英語單字與聽力互動學習網</h1>
+        <div class="subtitle">完整收錄課本 P.160–169（第 1–36 號核心單字片語 + 補充片語 + 40 題原句填空）</div>
+      </div>
+      <div class="tts-controls">
+        <label for="rateSelect">語速：</label>
+        <select id="rateSelect">
+          <option value="0.75">0.75x 慢速清晰</option>
+          <option value="1.0" selected>1.0x 正常語速</option>
+          <option value="1.15">1.15x 挑戰語速</option>
+        </select>
+        <select id="voiceSelect" title="選擇英語發音口音"></select>
+        <button class="btn-stop" onclick="stopSpeech()">⏹ 停止朗讀</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+    <div class="progress-text">
+      <span id="progressLabel">熟記進度：0 / 37 個單字片語</span>
+      <span>💡 提示：點擊任何 🔊 按鈕即可聆聽標準發音</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" onclick="switchTab('vocab', this)">📖 單字與文法筆記 (37)</button>
+  <button class="tab-btn" onclick="switchTab('flashcards', this)">🃏 3D 翻轉單字卡</button>
+  <button class="tab-btn" onclick="switchTab('listening', this)">🎧 聽力辨識測驗</button>
+  <button class="tab-btn" onclick="switchTab('exercises', this)">✍️ 課本原句填空 (40題)</button>
+</nav>
+
+<main>
+  <!-- TAB 1: VOCABULARY -->
+  <section id="tab-vocab" class="section active">
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills">
+        <button class="pill active" onclick="setCategory('all', this)">全部 (37)</button>
+        <button class="pill" onclick="setCategory('direction', this)">🧭 問路與方位 (1-14)</button>
+        <button class="pill" onclick="setCategory('transport', this)">🚇 交通與搭乘 (15-21)</button>
+        <button class="pill" onclick="setCategory('places', mapCatBtn(this))">🏥 地點與場所 (22-26)</button>
+        <button class="pill" onclick="setCategory('activity', mapCatBtn(this))">🏄 戶外活動與動詞 (27-30)</button>
+        <button class="pill" onclick="setCategory('arts', mapCatBtn(this))">🎭 生活與藝文 (31-36)</button>
+        <button class="pill" onclick="setCategory('unmastered', mapCatBtn(this))">⭐ 尚未熟記</button>
+      </div>
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋英文、中文或題號..." oninput="renderVocab()">
+    </div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+  </section>
+
+  <!-- TAB 2: FLASHCARDS -->
+  <section id="tab-flashcards" class="section">
+    <div class="flashcard-wrap">
+      <div class="fc-controls-top">
+        <span id="fcCounter" style="font-weight:800; color:var(--primary-dark);">第 1 / 37 張</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:0.88rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="fcAutoSpeak" checked> 換卡自動發音
+          </label>
+          <button class="btn btn-outline" onclick="shuffleFlashcards()">🔀 隨機洗牌</button>
+        </div>
+      </div>
+
+      <div class="flashcard" id="flashcardBox" onclick="flipCard()">
+        <span class="fc-hint">點擊卡片或按空白鍵翻面</span>
+        <div class="fc-front">
+          <div class="word-num" id="fcNum">#1</div>
+          <div class="fc-word" id="fcWord">metro</div>
+          <div class="phonetic" id="fcPhonetic" style="margin-top:6px;">[ˋmɛtro]</div>
+          <div style="margin-top:18px;">
+            <button class="audio-btn" onclick="event.stopPropagation(); speakCurrentCard()">🔊 聽發音</button>
+          </div>
+        </div>
+        <div class="fc-back">
+          <div class="pos-meaning" id="fcMeaning" style="font-size:1.5rem;">[名] 捷運</div>
+          <div class="grammar-box" id="fcGrammar" style="text-align:left; margin-top:14px;"></div>
+          <div class="example-box" style="text-align:left; margin-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="ex-en" id="fcExEn"></div>
+              <button class="audio-btn sm" onclick="event.stopPropagation(); speakCurrentExample()">🔊 唸例句</button>
+            </div>
+            <div class="ex-zh" id="fcExZh"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-nav">
+        <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一張</button>
+        <button class="btn btn-success" id="fcMasterBtn" onclick="toggleCurrentCardMaster()">✅ 標記已熟記</button>
+        <button class="btn" onclick="nextCard()">下一張 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LISTENING QUIZ -->
+  <section id="tab-listening" class="section">
+    <div class="quiz-box">
+      <div class="quiz-modes">
+        <button class="mode-btn active" onclick="setQuizMode('word2zh', this)">1️⃣ 聽單字選中文</button>
+        <button class="mode-btn" onclick="setQuizMode('ex2zh', this)">2️⃣ 聽課本例句選句意</button>
+        <button class="mode-btn" onclick="setQuizMode('spell', this)">3️⃣ 聽音拼字聽寫</button>
+      </div>
+
+      <div class="quiz-stats">
+        <span>得分：<span id="qScore">0</span></span>
+        <span>連勝：<span id="qStreak">0</span> 🔥</span>
+        <span>題數：<span id="qTotal">0</span></span>
+      </div>
+
+      <button class="big-listen-btn" onclick="playQuizAudio()">
+        🔊 點擊播放題目語音（可重複聆聽）
+      </button>
+
+      <div id="qPromptHint" style="text-align:center; color:var(--muted); margin-bottom:14px; font-weight:600;"></div>
+
+      <div id="mcArea" class="options-grid"></div>
+
+      <div id="spellArea" style="display:none;">
+        <div class="spell-wrap">
+          <input type="text" id="spellInput" class="spell-input" placeholder="請輸入聽到的英文單字或片語..." onkeydown="if(event.key==='Enter') checkSpelling()">
+          <button class="btn" onclick="checkSpelling()">送出答案</button>
+        </div>
+      </div>
+
+      <div id="quizFeedback" class="feedback-msg"></div>
+
+      <div style="text-align:right; margin-top:16px;">
+        <button class="btn btn-outline" onclick="nextQuizQuestion()">下一題 ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: WORKBOOK EXERCISES 1-40 -->
+  <section id="tab-exercises" class="section">
+    <div class="filter-bar">
+      <div>
+        <strong>✍️ 課本原句填空練習（第 1–40 題）</strong>
+        <div style="font-size:0.86rem; color:var(--muted);">依句意填入課本對應單字片語（注意時態與詞形變化，答對自動朗讀全句）</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="resetExercises()">🔄 全部清空重練</button>
+      </div>
+    </div>
+    <div class="ex-list" id="exList"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VOCAB_DATA = [
+  { id: "0", cat: "direction", word: "go sightseeing", phonetic: "[go ˋsaɪt͵siɪŋ]", pos: "[片] 觀光", grammar: "【補充片語 P.160】go + V-ing 表從事戶外休閒活動。", exEn: "We love to go sightseeing in Tainan.", exZh: "我們喜歡在臺南觀光。" },
+  { id: "1", cat: "direction", word: "metro", phonetic: "[ˋmɛtro]", pos: "[名] 捷運；地鐵", grammar: "前面常加定冠詞 the：take the metro（搭捷運）= by metro。", exEn: "I took the metro to the zoo.", exZh: "我搭捷運去動物園。" },
+  { id: "2", cat: "direction", word: "lost", phonetic: "[lɔst]", pos: "[形] 迷路的；迷惘的", grammar: "be / get lost 表「迷路」。例：We are lost.", exEn: "Oh no! We are lost. Where are we?", exZh: "不！我們迷路了。我們在哪裡？" },
+  { id: "3", cat: "direction", word: "map", phonetic: "[mæp]", pos: "[名] 地圖", grammar: "look at a map 表「看地圖」。", exEn: "The students are looking at a map of Taiwan.", exZh: "學生們正在看一張臺灣地圖。" },
+  { id: "4", cat: "direction", word: "ask", phonetic: "[æsk]", pos: "[動] 請求；詢問", grammar: "ask (+人) + for + 名詞（請求某物）；ask + 人 + to V（要求某人做某事）；ask + 人 + about...（詢問某人關於某事）。", exEn: "Michael asked me about today's homework.", exZh: "麥可詢問我關於今天作業的事。" },
+  { id: "5", cat: "direction", word: "Excuse me.", phonetic: "[ɪkˋskjuz ͵mi]", pos: "[句]（對不起）請問…。", grammar: "打擾別人前先表達歉意。動詞 excuse 表「原諒」：excuse me for + V-ing。名詞表「藉口」。", exEn: "Excuse me. Can I ask you a question?", exZh: "不好意思。我可以問你一個問題嗎？" },
+  { id: "6", cat: "direction", word: "straight", phonetic: "[stret]", pos: "[副][形] 直地；直的", grammar: "go straight（直走）；straight hair（直髮）。注意 -gh- 不發音。", exEn: "Please go straight and turn left.", exZh: "請直走然後左轉。" },
+  { id: "7", cat: "direction", word: "turn left / right", phonetic: "[tɝn ˋlɛft / raɪt]", pos: "[片] 向左轉 / 向右轉", grammar: "turn 為動詞「轉向」；left/right 可作名詞（on my right）、形容詞（on the left side）或副詞（turn left）。", exEn: "Turn left, and you can see the library next to the park.", exZh: "向左轉，你就可以在公園旁看到圖書館。" },
+  { id: "8", cat: "direction", word: "along", phonetic: "[əˋlɔŋ]", pos: "[介] 沿著", grammar: "常見片語：go / walk along the street（沿著街道走）。", exEn: "We sang songs along the way.", exZh: "我們一路唱著歌。" },
+  { id: "9", cat: "direction", word: "block", phonetic: "[blɑk]", pos: "[名] 街區；[動] 阻擋", grammar: "walk for two blocks（走兩個街區）。一字多義：動詞表「阻擋；阻礙」。", exEn: "Go along the street for three blocks, and the playground is on your left.", exZh: "沿著這條街走三個街區，遊樂場就在你的左手邊。" },
+  { id: "10", cat: "direction", word: "corner", phonetic: "[ˋkɔrnɚ]", pos: "[名] 轉角；角落", grammar: "【必考介系詞】at the corner of A and B（指引路線在轉角）；on the corner（建築物位於轉角）；in the corner（在空間內部角落）。", exEn: "Turn right at the corner of First Street and London Road.", exZh: "在第一街和倫敦路的轉角右轉。" },
+  { id: "11", cat: "direction", word: "across from", phonetic: "[əˋkrɔs frɑm]", pos: "[片] 在…的對面", grammar: "across 為介系詞「穿過；橫越」（walk across the road）；搭配 from 表「在…對面」。", exEn: "The post office is across from the school.", exZh: "郵局在學校的對面。" },
+  { id: "12", cat: "direction", word: "supermarket", phonetic: "[ˋsupɚ͵mɑrkɪt]", pos: "[名] 超市", grammar: "由 super（超級的）+ market（市場）組成。", exEn: "Hank goes to the supermarket every weekend.", exZh: "漢克每個週末都會去超市。" },
+  { id: "13", cat: "direction", word: "ground", phonetic: "[graʊnd]", pos: "[名] 地面；土地", grammar: "on the ground（在地上，通常加定冠詞 the）；in the ground（在土壤裡）。", exEn: "Don't sit on the ground.", exZh: "別坐在地上。" },
+  { id: "14", cat: "direction", word: "sir", phonetic: "[sɝ]", pos: "[名] 先生", grammar: "對男性的尊稱（不需加姓氏）；尊稱女性用 madam 或 ma'am。", exEn: "Are you okay, sir?", exZh: "先生，您還好吧？" },
+  { id: "15", cat: "transport", word: "on foot", phonetic: "[ɑn ˋfʊt]", pos: "[片] 步行", grammar: "注意 foot 用單數且不加冠詞！foot 複數為 feet；亦可表「英尺」或「底部（at the foot of the hill）」。", exEn: "Let's go there on foot. It's near.", exZh: "我們走路過去吧。那裡很近。" },
+  { id: "16", cat: "transport", word: "take / by", phonetic: "[tek / baɪ]", pos: "[動] 搭乘 / [介] 藉由…方式", grammar: "take a taxi to... = go to... by taxi（詞性不同！by 後面直接加單數交通工具，不加冠詞）。by + V-ing 表「藉由…」。", exEn: "I usually take a taxi to the train station.", exZh: "我通常搭計程車去火車站。" },
+  { id: "17", cat: "transport", word: "get off", phonetic: "[gɛt ˋɔf]", pos: "[片] 下（車、飛機等）", grammar: "大型交通工具（bus, metro, train, ship, plane）用 get on / get off；小型（car, taxi）用 get in / get out of。", exEn: "Wake up! We need to get off now.", exZh: "醒來！我們現在要下車了。" },
+  { id: "18", cat: "transport", word: "ship", phonetic: "[ʃɪp]", pos: "[名] 輪船", grammar: "ship 指大型輪船；boat 泛指船或河上小船（row a boat 划船）。", exEn: "We took a ship to Japan last month.", exZh: "我們上個月搭船去日本。" },
+  { id: "19", cat: "transport", word: "taxi", phonetic: "[ˋtæksɪ]", pos: "[名] 計程車", grammar: "也可作 taxicab 或 cab。take a taxi / by taxi。", exEn: "I don't have money for a taxi.", exZh: "我沒錢坐計程車。" },
+  { id: "20", cat: "transport", word: "bike / motorcycle / scooter", phonetic: "[baɪk / ˋmotɚ͵saɪk! / ˋskutɚ]", pos: "[名] 單車 / 重型機車 / 輕型機車", grammar: "這三種交通工具都搭配動詞 ride（過去式 rode）。scooter 也可指「滑板車」。", exEn: "Joe rode a motorcycle to work today.", exZh: "喬今天騎摩托車上班。" },
+  { id: "21", cat: "transport", word: "bank", phonetic: "[bæŋk]", pos: "[名] 銀行；河岸", grammar: "一字多義：可指「銀行」，也可指「河岸（river bank）」。", exEn: "The old man walked the dog along the river bank before dinner.", exZh: "那名老人在晚餐前沿著河岸遛狗。" },
+  { id: "22", cat: "places", word: "fire station", phonetic: "[ˋfaɪr ͵steʃən]", pos: "[名] 消防局", grammar: "fire 作「火」不可數；作「火災」可數（in a fire）。相關詞：on fire（著火）、firefighter（消防員）。", exEn: "Adam works at the fire station.", exZh: "亞當在消防局工作。" },
+  { id: "23", cat: "places", word: "toy", phonetic: "[tɔɪ]", pos: "[名] 玩具", grammar: "可當名詞修飾另一名詞，如 toy car（玩具車）、toy soldier（玩具士兵）。", exEn: "Please put the toys back after you play with them.", exZh: "玩完玩具後請把它們放回原位。" },
+  { id: "24", cat: "places", word: "post office", phonetic: "[ˋpost ͵ɔfɪs]", pos: "[名] 郵局", grammar: "由 post（郵政）+ office（辦公室）組成。相關詞：mail box（郵筒）、mail carrier（郵差）。", exEn: "Jimmy went to the post office this morning.", exZh: "吉米今天早上去郵局了。" },
+  { id: "25", cat: "places", word: "hospital", phonetic: "[ˋhɑspɪt!]", pos: "[名] 醫院", grammar: "in the hospital（住院中）；leave the hospital（出院）。相關詞：clinic（診所）。", exEn: "My aunt can leave the hospital soon.", exZh: "我阿姨很快就能出院了。" },
+  { id: "26", cat: "places", word: "pool", phonetic: "[pul]", pos: "[名] 水池", grammar: "swimming pool 表「游泳池」。", exEn: "Kids like to play in a pool in summer.", exZh: "孩子們夏天喜歡在水池裡玩。" },
+  { id: "27", cat: "activity", word: "go jogging / sailing / surfing / biking / shopping", phonetic: "[go ˋdʒɑgɪŋ / ˋselɪŋ / ˋsɝfɪŋ / ˋbaɪkɪŋ / ˋʃɑpɪŋ]", pos: "[片] 慢跑 / 玩帆船 / 衝浪 / 騎單車 / 購物", grammar: "go + V-ing 表從事戶外活動。注意雙寫字尾：jogging, shopping, swimming。surf the Net 表「上網」。", exEn: "Let's bike around the lake.", exZh: "我們騎腳踏車環湖吧。" },
+  { id: "28", cat: "activity", word: "fly", phonetic: "[flaɪ]", pos: "[動] 飛行；駕駛（飛機）", grammar: "【不規則變化】過去式為 flew [flu]；現在分詞為 flying。", exEn: "You can fly a plane? How cool!", exZh: "你會開飛機？太酷了！" },
+  { id: "29", cat: "activity", word: "bus stop", phonetic: "[ˋbʌs ͵stɑp]", pos: "[名] 公車站", grammar: "stop 當名詞指「車站」（at the bus stop），當動詞指「停止」。", exEn: "Let's get off at the next stop.", exZh: "我們下一站下車吧。" },
+  { id: "30", cat: "activity", word: "hit", phonetic: "[hɪt]", pos: "[動][名] 碰撞；打擊；大受歡迎的人事物", grammar: "【不規則變化】三態同形：hit - hit - hit。當名詞可表「流行的人或物（a hit）」。", exEn: "The car hit a tree.", exZh: "那部車撞上了一棵樹。" },
+  { id: "31", cat: "arts", word: "sound", phonetic: "[saʊnd]", pos: "[名] 聲音；聲響；音量", grammar: "表「聲音；聲響」，也可指電視、影片的「音量」（turn the sound up）。", exEn: "I heard a loud sound from the room when I opened the door.", exZh: "當我開門時，我聽見房間傳來一個巨大的聲響。" },
+  { id: "32", cat: "arts", word: "bell", phonetic: "[bɛl]", pos: "[名] 鐘；鈴", grammar: "常搭配動詞 ring（過去式 rang），ring the bell 指「按電鈴；敲鐘」。", exEn: "Oliver rang the bell and waited for someone to open the door.", exZh: "奧利佛按了電鈴，並等待有人來開門。" },
+  { id: "33", cat: "arts", word: "experience", phonetic: "[ɪkˋspɪrɪəns]", pos: "[名][動] 經歷；經驗", grammar: "【可數與不可數】指發生在某人身上的「一次經歷」為可數名詞（a terrible experience）；指工作累積的「經驗」為不可數名詞（work experience）。當動詞表「經歷；體驗」。", exEn: "I had a terrible experience in Australia.", exZh: "我在澳洲有個很不愉快的經歷。" },
+  { id: "34", cat: "arts", word: "wonderful", phonetic: "[ˋwʌndɚfəl]", pos: "[形] 美好的", grammar: "由 wonder（奇觀；驚嘆）+ -ful（形容詞字尾）組成，程度勝過 good 和 great。", exEn: "My parents had a wonderful time in the USA last summer.", exZh: "我的父母去年夏天在美國玩得非常盡興。" },
+  { id: "35", cat: "arts", word: "play", phonetic: "[ple]", pos: "[名] 戲劇；[動] 玩；打球；演奏", grammar: "當「戲劇」時為可數名詞（see a play 看戲）。一字多義：動詞可表「玩；打球；演奏樂器」。", exEn: "Please keep quiet when you see a play.", exZh: "看戲時請保持安靜。" },
+  { id: "36", cat: "arts", word: "around", phonetic: "[əˋraʊnd]", pos: "[副][介] 大約；圍繞；在…附近", grammar: "【注意】表「大約」，意同 about。用於表達時間時，前面「不須加 at」（around 6 p.m.）。", exEn: "The party started around 6 p.m.", exZh: "那場派對大約晚上六點開始。" }
+];
+
+const EXERCISES_DATA = [
+  { q: "1. I seldom take the ________.", zh: "我很少搭捷運。", ans: ["metro"], full: "I seldom take the metro." },
+  { q: "2. Jane was ________, so she asked the police for help.", zh: "珍走丟了，所以她向警方尋求協助。", ans: ["lost"], full: "Jane was lost, so she asked the police for help." },
+  { q: "3. Let's buy a ________ before we visit Taipei.", zh: "我們在造訪臺北前先買一張地圖吧。", ans: ["map"], full: "Let's buy a map before we visit Taipei." },
+  { q: "4. I ________ Peggy about her plan for the weekend.", zh: "我問了佩姬她週末的計畫。", ans: ["ask", "asked"], full: "I asked Peggy about her plan for the weekend." },
+  { q: "5. ________ ________. When can I leave?", zh: "不好意思。我什麼時候可以離開？", ans: ["excuse me"], full: "Excuse me. When can I leave?" },
+  { q: "6. The dog ran ________ to me after I called his name.", zh: "那隻狗在我叫了他的名字後，就直直地跑向了我。", ans: ["straight"], full: "The dog ran straight to me after I called his name." },
+  { q: "7. Please ________ ________ when you see the temple.", zh: "當你看到那座廟時，請右轉。", ans: ["turn right"], full: "Please turn right when you see the temple." },
+  { q: "8. I sometimes walk ________ the street after lunch.", zh: "我有時會在午餐後沿著街道散步。", ans: ["along"], full: "I sometimes walk along the street after lunch." },
+  { q: "9. The coffee shop is two ________ from my house.", zh: "這間咖啡館離我家兩個街區遠。", ans: ["blocks"], full: "The coffee shop is two blocks from my house." },
+  { q: "10. The hotel is ________ ________ ________ ________ Hope Road and Fifth Street.", zh: "這間飯店在希望路和第五街的轉角。", ans: ["at the corner of"], full: "The hotel is at the corner of Hope Road and Fifth Street." },
+  { q: "11. I can give you a ride. The hospital is right ________ ________ my office.", zh: "我可以載你一程。醫院就在我辦公室對面。", ans: ["across from"], full: "I can give you a ride. The hospital is right across from my office." },
+  { q: "12. I bought some milk at the ________ on my way home.", zh: "我在回家的路上去超市買了一些牛奶。", ans: ["supermarket"], full: "I bought some milk at the supermarket on my way home." },
+  { q: "13. Please put your bag ________ ________ ________ and come here.", zh: "請將你的包包放在地上後過來。", ans: ["on the ground"], full: "Please put your bag on the ground and come here." },
+  { q: "14. A: Excuse me, ________. Where is the bathroom?", zh: "先生，不好意思。廁所在哪裡？", ans: ["sir"], full: "Excuse me, sir. Where is the bathroom?" },
+  { q: "15. Taylor went to the farm ________ ________ because it was close to her house.", zh: "泰勒走路去農場，因為農場離她家很近。", ans: ["on foot"], full: "Taylor went to the farm on foot because it was close to her house." },
+  { q: "16. My dad ________ the metro to work yesterday, and my mom went ________ car.", zh: "昨天我爸爸搭捷運上班，我媽媽則開車。（請填兩字，空格隔開）", ans: ["took by", "took / by"], full: "My dad took the metro to work yesterday, and my mom went by car." },
+  { q: "17. A: How do I ________ to Sora Hotel? / B: Take Bus 11 and ________ ________ at June Park.", zh: "我要如何到索拉飯店？搭11號公車並在六月公園下車。（填三字）", ans: ["get get off", "get / get off"], full: "How do I get to Sora Hotel? You can take Bus 11 and get off at June Park." },
+  { q: "18. Helena went to the UK by ________.", zh: "海琳娜搭船去了英國。", ans: ["ship"], full: "Helena went to the UK by ship." },
+  { q: "19. Harry took a ________ to work today.", zh: "哈利今天坐計程車上班。", ans: ["taxi"], full: "Harry took a taxi to work today." },
+  { q: "20. The blue ________ is mine, not Sheila's.", zh: "這輛藍色的單車是我的，不是希拉的。", ans: ["bike", "bicycle"], full: "The blue bike is mine, not Sheila's." },
+  { q: "21. It rained this morning, so Mike didn't ride a ________ to work.", zh: "今天早上下雨，所以麥可沒有騎機車上班。", ans: ["scooter", "motorcycle"], full: "It rained this morning, so Mike didn't ride a scooter to work." },
+  { q: "22. There are many beautiful flowers on the river ________.", zh: "河岸上有許多漂亮的花。", ans: ["bank"], full: "There are many beautiful flowers on the river bank." },
+  { q: "23. The ________ ________ is across from my school.", zh: "消防局在我的學校對面。", ans: ["fire station"], full: "The fire station is across from my school." },
+  { q: "24. Look at the ________ soldier. It's really cool.", zh: "看那個玩具士兵。它好酷。", ans: ["toy"], full: "Look at the toy soldier. It's really cool." },
+  { q: "25. The ________ ________ closes at 5 p.m.", zh: "郵局下午五點關門。", ans: ["post office"], full: "The post office closes at 5 p.m." },
+  { q: "26. Ben broke his leg and was in the ________ for a week.", zh: "班摔斷了腿，住院住了一個星期。", ans: ["hospital"], full: "Ben broke his leg and was in the hospital for a week." },
+  { q: "27. The ________ is not clean, so there is no fish in it.", zh: "因為這個水池不乾淨，所以裡面沒有魚。", ans: ["pool"], full: "The pool is not clean, so there is no fish in it." },
+  { q: "28. Betty hates to ________ ________, but she loves to go swimming.", zh: "貝蒂討厭慢跑，但她喜歡游泳。", ans: ["go jogging"], full: "Betty hates to go jogging, but she loves to go swimming." },
+  { q: "29. Tim ________ ________ with his brother last weekend.", zh: "提姆上週末和他弟弟一起去騎單車。（注意過去式！）", ans: ["went biking"], full: "Tim went biking with his brother last weekend." },
+  { q: "30. Grace likes to ________ ________ at a department store.", zh: "葛蕾斯喜歡在百貨公司購物。", ans: ["go shopping"], full: "Grace likes to go shopping at a department store." },
+  { q: "31. Shawn ________ ________ or ________ in his free time.", zh: "肖恩在空閒時會去玩帆船或衝浪。（填四字，空格隔開）", ans: ["go sailing surfing", "go surfing sailing", "goes sailing surfing", "goes surfing sailing"], full: "Shawn goes sailing or surfing in his free time." },
+  { q: "32. The birds are ________ back home.", zh: "那些鳥正在飛回家。（注意進行式！）", ans: ["flying"], full: "The birds are flying back home." },
+  { q: "33. I got off at the wrong ________ ________ today.", zh: "我今天下錯了公車站。", ans: ["bus stop"], full: "I got off at the wrong bus stop today." },
+  { q: "34. Don't ________ me with the book.", zh: "別用書本打我。", ans: ["hit"], full: "Don't hit me with the book." },
+  { q: "35. There is a strange ________. Do you hear it?", zh: "有一個奇怪的聲音。你有聽到嗎？", ans: ["sound"], full: "There is a strange sound. Do you hear it?" },
+  { q: "36. Students ran out of the classroom when they heard the ________.", zh: "學生們聽到鐘聲時，都跑出了教室。", ans: ["bell"], full: "Students ran out of the classroom when they heard the bell." },
+  { q: "37. Joining the magic club was an interesting ________ for me.", zh: "加入魔術社對我來說是個有趣的經歷。", ans: ["experience"], full: "Joining the magic club was an interesting experience for me." },
+  { q: "38. The song is ________. I like it very much.", zh: "這首歌棒極了。我非常喜歡它。", ans: ["wonderful"], full: "The song is wonderful. I like it very much." },
+  { q: "39. I went to see a ________ yesterday. It was very funny.", zh: "我昨天去看了一齣戲。它很滑稽。", ans: ["play"], full: "I went to see a play yesterday. It was very funny." },
+  { q: "40. There are ________ 500 students at this school.", zh: "這所學校大約有五百位學生。", ans: ["around"], full: "There are around 500 students at this school." }
+];
+
+// State
+let masteredSet = new Set(JSON.parse(localStorage.getItem('u5_mastered') || '[]'));
+let currentCategory = 'all';
+let fcList = [...VOCAB_DATA];
+let fcIndex = 0;
+
+// Quiz State
+let quizMode = 'word2zh';
+let qScore = 0, qStreak = 0, qTotal = 0;
+let currentQuizItem = null;
+let quizAnswered = false;
+
+// Speech Synthesis
+let voices = [];
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices();
+  voices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+  const sel = document.getElementById('voiceSelect');
+  if (!sel) return;
+  sel.innerHTML = '';
+  if (voices.length === 0) {
+    const opt = document.createElement('option');
+    opt.value = '';
+    opt.textContent = '預設英語語音';
+    sel.appendChild(opt);
+    return;
+  }
+  voices.forEach((v, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = `${v.name.replace(/Microsoft |Google /g, '')} (${v.lang})`;
+    if (v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Aria') || v.name.includes('Jenny'))) {
+      opt.selected = true;
+    }
+    sel.appendChild(opt);
+  });
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    showToast('⚠️ 您的瀏覽器不支援語音朗讀功能');
+    return;
+  }
+  stopSpeech();
+  const cleanText = text.replace(/\//g, ', ');
+  const utter = new SpeechSynthesisUtterance(cleanText);
+  utter.lang = 'en-US';
+  const rate = parseFloat(document.getElementById('rateSelect').value) || 1.0;
+  utter.rate = rate;
+  const vIdx = document.getElementById('voiceSelect').value;
+  if (vIdx !== '' && voices[vIdx]) {
+    utter.voice = voices[vIdx];
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+// Web Audio API Sound Effects
+function playTone(type) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === 'ok') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+      osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.3);
+    } else {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.25);
+    }
+  } catch (e) {}
+}
+
+// Progress
+function updateProgress() {
+  const total = VOCAB_DATA.length;
+  const count = masteredSet.size;
+  const pct = Math.round((count / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `熟記進度：${count} / ${total} 個單字片語 (${pct}%)`;
+  localStorage.setItem('u5_mastered', JSON.stringify([...masteredSet]));
+}
+
+function toggleMaster(id) {
+  if (masteredSet.has(id)) masteredSet.delete(id);
+  else masteredSet.add(id);
+  updateProgress();
+  renderVocab();
+  updateFlashcardUI();
+}
+
+// Tabs
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  if (tabName === 'flashcards') updateFlashcardUI();
+  if (tabName === 'listening' && !currentQuizItem) nextQuizQuestion();
+}
+
+// Filter & Render Vocab
+function mapCatBtn(el) { return el; }
+function setCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderVocab();
+}
+
+function getFilteredVocab() {
+  const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+  return VOCAB_DATA.filter(item => {
+    if (currentCategory === 'unmastered' && masteredSet.has(item.id)) return false;
+    if (currentCategory !== 'all' && currentCategory !== 'unmastered' && item.cat !== currentCategory) return false;
+    if (!kw) return true;
+    return item.id.includes(kw) ||
+           item.word.toLowerCase().includes(kw) ||
+           item.pos.toLowerCase().includes(kw) ||
+           item.exEn.toLowerCase().includes(kw) ||
+           item.exZh.includes(kw);
+  });
+}
+
+function renderVocab() {
+  const grid = document.getElementById('vocabGrid');
+  const list = getFilteredVocab();
+  if (list.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--muted); background:white; border-radius:14px;">找不到符合條件的單字，請嘗試清除搜尋或切換分類！</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const isMastered = masteredSet.has(item.id);
+    const numLabel = item.id === "0" ? "補充片語" : `#${item.id}`;
+    return `
+      <div class="vocab-card ${isMastered ? 'mastered' : ''}">
+        <div>
+          <div class="card-header">
+            <div>
+              <span class="word-num">${numLabel}</span>
+              <div class="word-title">${item.word}</div>
+              <div class="phonetic">${item.phonetic}</div>
+            </div>
+            <button class="audio-btn" onclick='speakText(${JSON.stringify(item.word)})'>🔊 聽單字</button>
+          </div>
+          <div class="pos-meaning">${item.pos}</div>
+          <div class="grammar-box">💡 ${item.grammar}</div>
+          <div class="example-box">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div class="ex-en">${item.exEn}</div>
+              <button class="audio-btn sm" onclick='speakText(${JSON.stringify(item.exEn)})'>🔊 例句</button>
+            </div>
+            <div class="ex-zh">${item.exZh}</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <label class="master-toggle">
+            <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="toggleMaster('${item.id}')">
+            <span>${isMastered ? '已熟記 ✅' : '標記已熟記'}</span>
+          </label>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Flashcards
+function updateFlashcardUI() {
+  if (fcList.length === 0) fcList = [...VOCAB_DATA];
+  if (fcIndex >= fcList.length) fcIndex = 0;
+  if (fcIndex < 0) fcIndex = fcList.length - 1;
+  const item = fcList[fcIndex];
+  document.getElementById('flashcardBox').classList.remove('flipped');
+  document.getElementById('fcCounter').textContent = `第 ${fcIndex + 1} / ${fcList.length} 張`;
+  document.getElementById('fcNum').textContent = item.id === "0" ? "補充片語" : `#${item.id}`;
+  document.getElementById('fcWord').textContent = item.word;
+  document.getElementById('fcPhonetic').textContent = item.phonetic;
+  document.getElementById('fcMeaning').textContent = item.pos;
+  document.getElementById('fcGrammar').textContent = "💡 " + item.grammar;
+  document.getElementById('fcExEn').textContent = item.exEn;
+  document.getElementById('fcExZh').textContent = item.exZh;
+
+  const isM = masteredSet.has(item.id);
+  const mBtn = document.getElementById('fcMasterBtn');
+  mBtn.textContent = isM ? '✅ 已熟記（點擊取消）' : '⭐ 標記已熟記';
+  mBtn.style.background = isM ? '#0f766e' : '#16a34a';
+}
+
+function flipCard() {
+  document.getElementById('flashcardBox').classList.toggle('flipped');
+}
+function nextCard() {
+  fcIndex = (fcIndex + 1) % fcList.length;
+  updateFlashcardUI();
+  if (document.getElementById('fcAutoSpeak').checked) speakCurrentCard();
+}
+function prevCard() {
+  fcIndex = (fcIndex - 1 + fcList.length) % fcList.length;
+  updateFlashcardUI();
+  if (document.getElementById('fcAutoSpeak').checked) speakCurrentCard();
+}
+function shuffleFlashcards() {
+  for (let i = fcList.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcList[i], fcList[j]] = [fcList[j], fcList[i]];
+  }
+  fcIndex = 0;
+  updateFlashcardUI();
+  showToast('🔀 已隨機洗牌全部 37 張單字卡！');
+  if (document.getElementById('fcAutoSpeak').checked) speakCurrentCard();
+}
+function speakCurrentCard() {
+  speakText(fcList[fcIndex].word);
+}
+function speakCurrentExample() {
+  speakText(fcList[fcIndex].exEn);
+}
+function toggleCurrentCardMaster() {
+  toggleMaster(fcList[fcIndex].id);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!document.getElementById('tab-flashcards').classList.contains('active')) return;
+  if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+  if (e.code === 'ArrowRight') nextCard();
+  if (e.code === 'ArrowLeft') prevCard();
+});
+
+// Listening Quiz
+function setQuizMode(mode, btn) {
+  quizMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  nextQuizQuestion();
+}
+
+function playQuizAudio() {
+  if (!currentQuizItem) return;
+  if (quizMode === 'ex2zh') {
+    speakText(currentQuizItem.exEn);
+  } else {
+    speakText(currentQuizItem.word);
+  }
+}
+
+function nextQuizQuestion() {
+  quizAnswered = false;
+  const fb = document.getElementById('quizFeedback');
+  fb.style.display = 'none';
+
+  const pool = [...VOCAB_DATA];
+  currentQuizItem = pool[Math.floor(Math.random() * pool.length)];
+
+  const mcArea = document.getElementById('mcArea');
+  const spellArea = document.getElementById('spellArea');
+  const hint = document.getElementById('qPromptHint');
+
+  if (quizMode === 'spell') {
+    mcArea.style.display = 'none';
+    spellArea.style.display = 'block';
+    const inp = document.getElementById('spellInput');
+    inp.value = '';
+    inp.focus();
+    hint.textContent = `提示詞義：${currentQuizItem.pos}（請聽發音拼寫出英文，若有多詞組請任填其一即可）`;
+  } else {
+    mcArea.style.display = 'grid';
+    spellArea.style.display = 'none';
+    hint.textContent = quizMode === 'word2zh' ? '請仔細聽單字發音，選出正確的中文詞義：' : '請仔細聽課本例句朗讀，選出正確的中文翻譯：';
+
+    const distractors = pool.filter(x => x.id !== currentQuizItem.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+    const choices = [currentQuizItem, ...distractors].sort(() => Math.random() - 0.5);
+
+    mcArea.innerHTML = choices.map(ch => {
+      const label = quizMode === 'word2zh' ? ch.pos : ch.exZh;
+      return `<button class="opt-btn" onclick="checkMC('${ch.id}', this)">${label}</button>`;
+    }).join('');
+  }
+  playQuizAudio();
+}
+
+function checkMC(selectedId, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  qTotal++;
+  const isRight = selectedId === currentQuizItem.id;
+  const fb = document.getElementById('quizFeedback');
+
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    const targetText = quizMode === 'word2zh' ? currentQuizItem.pos : currentQuizItem.exZh;
+    if (b.textContent === targetText) b.classList.add('correct');
+  });
+
+  if (isRight) {
+    qScore += 10;
+    qStreak++;
+    playTone('ok');
+    fb.style.background = '#dcfce7';
+    fb.style.color = '#14532d';
+    fb.textContent = `🎉 答對了！${currentQuizItem.word} ${currentQuizItem.pos}`;
+  } else {
+    qStreak = 0;
+    btn.classList.add('wrong');
+    playTone('bad');
+    fb.style.background = '#fee2e2';
+    fb.style.color = '#7f1d1d';
+    fb.textContent = `❌ 答錯囉！正確答案是：${currentQuizItem.word} — ${quizMode === 'word2zh' ? currentQuizItem.pos : currentQuizItem.exZh}`;
+  }
+  fb.style.display = 'block';
+  updateQuizStats();
+}
+
+function checkSpelling() {
+  if (quizAnswered) return;
+  const raw = document.getElementById('spellInput').value.trim().toLowerCase().replace(/[.?!]/g, '');
+  if (!raw) return;
+  quizAnswered = true;
+  qTotal++;
+
+  const validList = currentQuizItem.word.toLowerCase().replace(/[.?!]/g, '').split('/').map(s => s.trim());
+  const isRight = validList.includes(raw) || raw === currentQuizItem.word.toLowerCase().replace(/[.?!]/g, '');
+  const fb = document.getElementById('quizFeedback');
+
+  if (isRight) {
+    qScore += 10;
+    qStreak++;
+    playTone('ok');
+    fb.style.background = '#dcfce7';
+    fb.style.color = '#14532d';
+    fb.textContent = `🎉 拼寫完全正確！${currentQuizItem.word} ${currentQuizItem.pos}`;
+  } else {
+    qStreak = 0;
+    playTone('bad');
+    fb.style.background = '#fee2e2';
+    fb.style.color = '#7f1d1d';
+    fb.textContent = `❌ 拼錯囉！正確拼法是：${currentQuizItem.word}（${currentQuizItem.pos}）`;
+  }
+  fb.style.display = 'block';
+  updateQuizStats();
+}
+
+function updateQuizStats() {
+  document.getElementById('qScore').textContent = qScore;
+  document.getElementById('qStreak').textContent = qStreak;
+  document.getElementById('qTotal').textContent = qTotal;
+}
+
+// Workbook Exercises
+function normalizeStr(s) {
+  return s.toLowerCase().replace(/[.,!?/]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function renderExercises() {
+  const box = document.getElementById('exList');
+  box.innerHTML = EXERCISES_DATA.map((item, idx) => `
+    <div class="ex-item">
+      <div class="ex-q-en">${item.q}</div>
+      <div class="ex-q-zh">${item.zh}</div>
+      <div class="ex-action-row">
+        <input type="text" class="ex-input" id="exInp-${idx}" placeholder="輸入答案..." onkeydown="if(event.key==='Enter') checkEx(${idx})">
+        <button class="btn" onclick="checkEx(${idx})">檢查答案</button>
+        <button class="btn btn-outline" onclick="revealEx(${idx})">顯示解答</button>
+        <button class="audio-btn sm" onclick='speakText(${JSON.stringify(item.full)})'>🔊 聽全句</button>
+        <span class="ex-status" id="exStat-${idx}"></span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkEx(idx) {
+  const item = EXERCISES_DATA[idx];
+  const inp = document.getElementById('exInp-' + idx);
+  const stat = document.getElementById('exStat-' + idx);
+  const userVal = normalizeStr(inp.value);
+  if (!userVal) return;
+
+  const isOk = item.ans.some(a => normalizeStr(a) === userVal);
+  if (isOk) {
+    inp.classList.remove('bad');
+    inp.classList.add('ok');
+    stat.style.color = 'var(--success)';
+    stat.textContent = '✅ 正確！';
+    playTone('ok');
+    speakText(item.full);
+  } else {
+    inp.classList.remove('ok');
+    inp.classList.add('bad');
+    stat.style.color = 'var(--danger)';
+    stat.textContent = `❌ 再試試看（提示：${item.ans[0][0]}...）`;
+    playTone('bad');
+  }
+}
+
+function revealEx(idx) {
+  const item = EXERCISES_DATA[idx];
+  const inp = document.getElementById('exInp-' + idx);
+  const stat = document.getElementById('exStat-' + idx);
+  inp.value = item.ans[0];
+  inp.classList.remove('bad');
+  inp.classList.add('ok');
+  stat.style.color = 'var(--primary-dark)';
+  stat.textContent = `💡 解答：${item.ans[0]}`;
+  speakText(item.full);
+}
+
+function resetExercises() {
+  renderExercises();
+  showToast('🔄 已清空全部 40 題練習作答！');
+}
+
+// Init
+updateProgress();
+renderVocab();
+renderExercises();
+</script>
+</body>
+</html>
